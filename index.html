@@ -19,8 +19,8 @@
    COLOUR campo amarillo destacador en la portada, gris piedra claro en el cuerpo, tinta casi negra; azul, violeta y rosa como tintas de sistemas.
    TYPE Source Serif 4 para títulos y lectura + Inter para la interfaz.
    LAYOUT laptop: título y descripción arriba, hoja anotada a lo ancho; teléfono: título, hoja, botones. */
-:root{color-scheme:light dark;--bg:light-dark(#e9e8e4,#141416);--hl:light-dark(#f8edb3,#2a2410);--paper:light-dark(#f4f3f0,#1d1d20);--card:light-dark(#ffffff,#26262a);--ink:light-dark(#1d1d1f,#f2f2f4);--mute:light-dark(#5b5b62,#a8a8b0);--line:light-dark(rgba(0,0,0,.12),rgba(255,255,255,.13));--act:#e0b400;--com:#2f8fd8;--gra:#9b6bd6;--soc:#e0577e;--deep:light-dark(#1d1d1f,#0b0b0c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#e9e8e4;--hl:#f8edb3;--paper:#f4f3f0;--card:#ffffff;--ink:#1d1d1f;--mute:#5b5b62;--line:rgba(0,0,0,.12);--act:#e0b400;--com:#2f8fd8;--gra:#9b6bd6;--soc:#e0577e;--deep:#1d1d1f}
+:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html[data-l=es] [lang=en],html[data-l=en] [lang=es]{display:none!important}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -61,7 +61,7 @@ h2{font-size:clamp(26px,3vw,36px)}h3{font-size:19px}p{margin:0}a{color:inherit}.
 .h b i{font-style:normal;font-variant:normal;text-transform:uppercase;font-size:.84em;letter-spacing:.04em}
 .key{display:grid;gap:8px;font-size:14px;align-content:start;padding-top:6px}.key div{display:flex;align-items:center;gap:9px}.dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
 .cap{font-size:13px;color:var(--mute);margin-top:10px}
-@media(max-width:760px){.sheet{grid-template-columns:1fr;overflow:hidden}.key{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.ann{line-height:2.45}.h b{font-size:9px}.sheet{grid-template-columns:1fr;overflow:hidden}.key{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band hero" id="inicio"><div class="wrap">
 <span class="tag"><span lang="es">Versión piloto</span><span lang="en">Pilot version</span></span>
@@ -117,7 +117,7 @@ h2{font-size:clamp(26px,3vw,36px)}h3{font-size:19px}p{margin:0}a{color:inherit}.
 .ctrl{display:flex;gap:8px;align-items:center}.ctrl button{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);font-size:18px;cursor:pointer;color:var(--ink)}.ctrl button:disabled{opacity:.35;cursor:default}.ctrl span{font-size:14px;color:var(--mute);min-width:4.5em;text-align:center;font-variant-numeric:tabular-nums}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none}.track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,32px);align-items:center}
-.shot{aspect-ratio:16/10;border-radius:12px;border:2px dashed var(--line);background:var(--card);display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px}
+.shot{display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.08);cursor:zoom-in}.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
 .shot b{display:block;font:600 40px/1 'Source Serif 4',Georgia,serif;color:var(--ink);opacity:.18}
 .slide h4{font:600 19px/1.25 'Source Serif 4',Georgia,serif;margin:0 0 6px}
 .dots{display:flex;gap:6px;justify-content:center;margin-top:14px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--ink)}
@@ -196,17 +196,17 @@ const TUT=[
 {es:'Anotar',en:'Annotate',s:[
 ['Seleccionar','Select','Hacer clic en una palabra o arrastrar. Mayús o Alt + clic, o los botones ←+ y +→ del menú, extienden la selección.','Click a word or drag. Shift or Alt + click, or the menu’s ←+ and +→ buttons, widens the selection.'],
 ['Categoría','Category','Elegir el esquema y la categoría; el buscador y las flechas permiten recorrer la lista.','Choose the scheme and category; search and arrow keys move through the list.'],
-['Carga','Charge','En <span class="sc">actitud</span>, marcar + o − antes de la categoría.','For <span class="sc">attitude</span>, mark + or − before the category.'],
+['Carga','Charge','En <span class="sc">actitud</span>, marcar + o − antes de la categoría. La realización (inscrita o evocada) es opcional.','For <span class="sc">attitude</span>, mark + or − before the category. Realisation (inscribed or invoked) is optional.'],
 ['Resultado','Result','El fragmento queda resaltado y la etiqueta aparece debajo.','The passage is highlighted and the tag appears below it.']]},
 {es:'Revisar y corregir',en:'Review and correct',s:[
 ['Ver etiquetas','See tags','Hacer clic en un fragmento resaltado.','Click a highlighted passage.'],
-['Corregir','Correct','«Eliminar» quita una etiqueta; Ctrl o ⌘ + Z deshace.','“Delete” removes a tag; Ctrl or ⌘ + Z undoes.'],
+['Corregir','Correct','La × del menú quita una etiqueta; un clic en la etiqueta pequeña bajo la palabra permite cambiarla. Ctrl o ⌘ + Z deshace.','The × in the menu removes a tag; clicking the small tag under the word lets you change it. Ctrl or ⌘ + Z undoes.'],
 ['Notas','Notes','Registrar dudas o decisiones en el campo de nota del panel lateral.','Record doubts or decisions in the side panel’s note field.'],
 ['Sugerencias','Suggestions','Aceptar o ignorar las expresiones subrayadas con puntos.','Accept or ignore the dot-underlined expressions.']]},
 {es:'Matriz y ejemplos',en:'Matrix and examples',s:[
 ['Matriz','Matrix','En «Matriz», elegir oraciones o párrafos.','In “Matrix”, choose sentences or paragraphs.'],
 ['Exportar','Export','«Copiar tabla para Word o Excel» o descargar en .csv.','“Copy table for Word or Excel” or download as .csv.'],
-['Ejemplos','Examples','«Copiar oración con etiquetas» entrega el ejemplo listo para citar.','“Copy sentence with tags” gives the example ready to quote.']]},
+['Ejemplos','Examples','«Copiar con etiquetas», o Ctrl o ⌘ + C, entrega el fragmento seleccionado listo para citar.','“Copy with tags”, or Ctrl or ⌘ + C, gives the selected passage ready to quote.']]},
 {es:'Concordancias y gráficos',en:'Concordances and charts',s:[
 ['Concordancias','Concordances','Buscar una palabra o una etiqueta en el corpus, un subcorpus o un documento.','Search for a word or a tag in the corpus, a subcorpus or a document.'],
 ['Anotación en bloque','Bulk annotation','Marcar varias apariciones y asignarles una categoría.','Check several occurrences and assign them a category.'],
@@ -224,7 +224,7 @@ const $=s=>document.querySelector(s),R=document.documentElement,tabs=$('#tabs'),
 const n=()=>TUT[cur].s.length,step=()=>tr.clientWidth+16;
 function render(){const en=R.dataset.l==='en';tabs.innerHTML=TUT.map((x,i)=>`<button role="tab" data-i="${i}" aria-selected="${i===cur}">${i+1}. ${en?x.en:x.es}</button>`).join('');
  $('#tt').textContent=en?TUT[cur].en:TUT[cur].es;const sp=en?'Screenshot pending':'Captura pendiente';
- tr.innerHTML=TUT[cur].s.map((s,k)=>`<div class="slide"><div class="shot" role="img" aria-label="${sp}"><div><b>${cur+1}.${k+1}</b>${sp}</div></div><div><h4>${k+1}. ${en?s[1]:s[0]}</h4><p>${en?s[3]:s[2]}</p></div></div>`).join('');
+ tr.innerHTML=TUT[cur].s.map((s,k)=>{const src=`tutoriales/${cur+1}-${k+1}-${en?'en':'es'}.webp`,al=(en?s[1]:s[0]).replace(/<[^>]+>/g,'');return `<div class="slide"><a class="shot" href="${src}" target="_blank" rel="noopener" title="${en?'Open full size':'Ver en tamaño completo'}"><img src="${src}" alt="${al}" loading="lazy" width="1280" height="800"></a><div><h4>${k+1}. ${en?s[1]:s[0]}</h4><p>${en?s[3]:s[2]}</p></div></div>`}).join('');
  $('#dots').innerHTML=TUT[cur].s.map(()=>'<i></i>').join('');tr.scrollLeft=si*step();upd()}
 function upd(){const k=Math.min(si,n()-1);$('#pos').textContent=`${k+1} / ${n()}`;$('#prev').disabled=k===0;$('#next').disabled=k===n()-1;$('#dots').querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j===k))}
 const go=d=>{si=Math.max(0,Math.min(n()-1,si+d));lock=Date.now();tr.scrollTo({left:si*step(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});upd()};
@@ -245,4 +245,5 @@ const av=()=>{if(location.hash==='#aviso'){$('#aviso').open=true}};addEventListe
 setLang((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en');
 }
 </script>
+<script>(function(){function fit(){document.querySelectorAll('.sheet').forEach(function(sh){var R=sh.getBoundingClientRect(),pad=12;sh.querySelectorAll('.h b').forEach(function(b){b.style.transform='';var r=b.getBoundingClientRect(),o=r.right-(R.right-pad);if(o>0)b.style.transform='translateX('+(-Math.min(o,r.left-R.left-pad))+'px)'})})}addEventListener('load',fit);addEventListener('resize',fit);document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-setl],.lang button,#lang button'))setTimeout(fit,30)});setTimeout(fit,300)})();</script>
 </body></html>
