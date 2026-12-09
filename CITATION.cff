@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Si usa Instancias en una investigación, cítela así. / If you use Instancias in research, please cite it as below."
+type: software
+title: "Instancias: anotación para estudios del discurso"
+authors:
+  - family-names: "Navia Vidal"
+    given-names: "Paz"
+version: "1.14"
+date-released: "2026-12-09"
+license: GPL-3.0-only
+url: "https://paznv.github.io/instancias/"
+repository-code: "https://github.com/paznv/instancias"
+keywords:
+  - análisis del discurso
+  - anotación
+  - valoración
+  - lingüística sistémico funcional
+  - discourse analysis
+  - annotation
+  - appraisal

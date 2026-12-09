@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://paznv.github.io/instancias/sitemap.xml
